@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     region: singapore
-    buildCommand: unzip -o source.zip -d . && cd roundroom-v6 && npm install
+    buildCommand: unzip -o source.zip -d . && node patch-server.mjs && cd roundroom-v6 && npm install
     startCommand: cd roundroom-v6 && npm start
     healthCheckPath: /api/health
     envVars:
