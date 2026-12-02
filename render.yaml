@@ -2,22 +2,16 @@ services:
   - type: web
     name: roundroom
     runtime: node
-    plan: starter
+    plan: free
     region: singapore
     buildCommand: unzip -o RoundRoom-V6-Render-배포준비.zip -d . && cd roundroom-v6 && npm install
     startCommand: cd roundroom-v6 && npm start
     healthCheckPath: /api/health
-    disk:
-      name: roundroom-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
       - key: RENDER
         value: "true"
-      - key: ROUNDROOM_DATA_DIR
-        value: /var/data
       - key: OWNER_USERNAME
         value: juhyeong77777
       - key: OPENROUTER_API_KEY
