@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: roundroom
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: unzip -o RoundRoom-source.zip -d . && npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: roundroom-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: RENDER
+        value: "true"
+      - key: ROUNDROOM_DATA_DIR
+        value: /var/data
+      - key: OWNER_USERNAME
+        value: juhyeong77777
+      - key: OPENROUTER_API_KEY
+        sync: false
