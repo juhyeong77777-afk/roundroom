@@ -1,0 +1,14 @@
+{
+  "name": "roundroom",
+  "version": "1.0.0-beta.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --check server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "description": "Public beta multi-AI chat SaaS powered by OpenRouter"
+}
