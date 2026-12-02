@@ -4,8 +4,8 @@ services:
     runtime: node
     plan: starter
     region: singapore
-    buildCommand: unzip -o RoundRoom-source.zip -d . && npm install
-    startCommand: npm start
+    buildCommand: unzip -o RoundRoom-V6-Render-배포준비.zip -d . && cd roundroom-v6 && npm install
+    startCommand: cd roundroom-v6 && npm start
     healthCheckPath: /api/health
     disk:
       name: roundroom-data
